@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thunga Suhys — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: night-city terminal, confident, playful but precise
+   IDEA: a bio-lab mainframe — the person read out as a genome on a neon HUD
+   PICTURE: falling A/T/G/C rain + a rotating neon double helix beside the name
+   COLOUR and TYPE: void #07060d, cyan #00f0ff, magenta #ff2bd6, acid #c6ff00; JetBrains Mono + IBM Plex Sans
+   LAYOUT: full-bleed hero, sticky HUD nav, glowing panels, one column of sections to a footer */
+:root{color-scheme:dark;--bg:#07060d;--panel:#0e0c1a;--ink:#e8e6ff;--dim:#9a96c4;--cy:#00f0ff;--mg:#ff2bd6;--ac:#c6ff00;--line:#2a2550}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+h2{font:800 clamp(28px,4vw,44px)/1.05 "JetBrains Mono",monospace;margin:0 0 28px;text-wrap:balance;color:var(--ink);text-shadow:0 0 18px rgba(0,240,255,.35)}
+h2 span{color:var(--cy);font-family:"JetBrains Mono",monospace;font-size:.45em;display:block;margin-bottom:8px;text-shadow:none;letter-spacing:.05em}
+a{color:var(--cy)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px);max-width:1240px;margin:0 auto;position:relative}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);background:rgba(7,6,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font:800 18px "JetBrains Mono",monospace;color:var(--cy);text-decoration:none;text-shadow:0 0 10px var(--cy);flex:none}
+nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;color:var(--dim);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:4px;transition:color .2s,background .2s}
+nav .links a:hover,nav .links a.on{color:var(--bg);background:var(--cy);box-shadow:0 0 14px var(--cy)}
+</style>
+<nav>
+  <a class="logo" href="#top">TS//</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publication">Publication</a><a href="#skills">Skills</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:calc(100vh - 62px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,transparent 20%,var(--bg) 85%),linear-gradient(transparent 70%,var(--bg));pointer-events:none}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:48px max(5vw,16px);width:100%}
+.tag{font-family:"JetBrains Mono",monospace;color:var(--ac);font-size:15px;margin:0 0 14px}
+.name{font:800 clamp(38px,7vw,84px)/1 "JetBrains Mono",monospace;letter-spacing:-.02em;margin:0;position:relative;color:#fff;text-shadow:0 0 6px #fff,0 0 22px var(--cy),0 0 48px var(--cy)}
+.name::before,.name::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
+.name::before{color:var(--mg);animation:g1 3.2s infinite steps(1);clip-path:inset(0 0 60% 0)}
+.name::after{color:var(--cy);animation:g2 2.7s infinite steps(1);clip-path:inset(55% 0 0 0)}
+@keyframes g1{0%,92%,100%{transform:none;opacity:0}93%{transform:translate(-4px,-2px);opacity:.9}96%{transform:translate(3px,1px);opacity:.9}}
+@keyframes g2{0%,88%,100%{transform:none;opacity:0}89%{transform:translate(4px,2px);opacity:.9}91%{transform:translate(-3px,0);opacity:.9}}
+.type{font:600 clamp(20px,2.6vw,28px)/1.3 "IBM Plex Sans",sans-serif;margin:22px 0 10px;min-height:1.3em;color:var(--mg)}
+.type::after{content:"▌";color:var(--cy);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:56ch;color:var(--dim);font-size:18px;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;font:700 15px "JetBrains Mono",monospace;text-decoration:none;color:var(--cy);border:1.5px solid var(--cy);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .2s,color .2s,box-shadow .2s}
+.btn:hover,.btn:focus-visible{background:var(--cy);color:var(--bg);box-shadow:0 0 24px var(--cy);outline:none}
+.btn.m{color:var(--mg);border-color:var(--mg)}.btn.m:hover,.btn.m:focus-visible{background:var(--mg);color:var(--bg);box-shadow:0 0 24px var(--mg)}
+.helix{position:relative;aspect-ratio:3/4;max-height:72vh;justify-self:center;width:100%}
+.helix svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px var(--cy))}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.helix{max-height:300px;aspect-ratio:auto;height:300px;order:-1}}
+</style>
+<header class="hero" id="top">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="hgrid">
+    <div>
+      <p class="tag">&gt; boot sequence: bioengineer.exe</p>
+      <h1 class="name" data-t="THUNGA SUHYS">THUNGA SUHYS</h1>
+      <p class="type" id="type" aria-live="polite"></p>
+      <p class="lead">M.Tech Bioengineering at IISc Bengaluru. B.Tech in Biotechnology from NIT Raipur. I build bridges between wet-lab biology and code — single-cell analysis, QSAR models, genomes and green nanomaterials.</p>
+      <div class="btns">
+        <a class="btn" href="#projects">View projects</a>
+        <a class="btn m" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="helix" aria-hidden="true">
+      <svg id="dna" viewBox="0 0 300 400"></svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.panel{background:linear-gradient(180deg,rgba(14,12,26,.95),rgba(10,9,20,.95));border:1px solid var(--line);padding:24px;position:relative;transition:border-color .3s,box-shadow .3s,transform .3s}
+.panel::before{content:"";position:absolute;top:-1px;left:-1px;width:18px;height:18px;border-top:2px solid var(--cy);border-left:2px solid var(--cy)}
+.panel::after{content:"";position:absolute;bottom:-1px;right:-1px;width:18px;height:18px;border-bottom:2px solid var(--mg);border-right:2px solid var(--mg)}
+.panel:hover{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 0 32px rgba(0,240,255,.25);transform:translateY(-3px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;margin-bottom:36px}
+.stat b{display:block;font:800 clamp(30px,4vw,42px) "JetBrains Mono",monospace;color:var(--cy);text-shadow:0 0 14px var(--cy)}
+.stat span{color:var(--dim);font-weight:600}
+.edu h3{font:700 19px/1.25 "JetBrains Mono",monospace;margin:0 0 6px}
+.meta{font:14px "JetBrains Mono",monospace;color:var(--ac);margin:0 0 6px}
+.edu p{margin:0;color:var(--dim)}
+</style>
+<section class="band reveal" id="about">
+  <h2><span>// 01 · profile</span>Who I am</h2>
+  <div class="stats">
+    <div class="panel stat"><b data-n="9.17" data-d="2">0</b><span>B.Tech CPI</span></div>
+    <div class="panel stat"><b data-n="1200" data-s="+">0</b><span>ChEMBL records modelled</span></div>
+    <div class="panel stat"><b data-n="450" data-s="+">0</b><span>E. coli ORFs annotated</span></div>
+    <div class="panel stat"><b data-n="96.7" data-d="1" data-s="%">0</b><span>Classifier accuracy</span></div>
+  </div>
+  <div class="grid2" id="edu"></div>
+</section>
+
+<style>
+.tl{position:relative;padding-left:32px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cy),var(--mg))}
+.job{margin-bottom:26px}
+.job::before{content:"";position:absolute;left:2px;width:14px;height:14px;margin-top:8px;background:var(--bg);border:2px solid var(--cy);transform:rotate(45deg);box-shadow:0 0 12px var(--cy)}
+.job h3{font:700 clamp(18px,2vw,22px)/1.25 "JetBrains Mono",monospace;margin:0 0 4px}
+.job .role{color:var(--mg);font-weight:700;margin:0 0 10px}
+ul.pts{margin:0;padding-left:20px;color:var(--dim)}ul.pts li{margin:4px 0}ul.pts li::marker{color:var(--cy);content:"▸ "}
+</style>
+<section class="band reveal" id="research">
+  <h2><span>// 02 · experience</span>Research log</h2>
+  <div class="tl" id="jobs"></div>
+</section>
+
+<style>
+.proj{display:flex;flex-direction:column}
+.proj h3{font:700 19px/1.25 "JetBrains Mono",monospace;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{font:13px "JetBrains Mono",monospace;color:var(--ac);border:1px solid rgba(198,255,0,.35);padding:3px 8px}
+.kpi{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font:700 16px "JetBrains Mono",monospace;color:var(--cy)}
+</style>
+<section class="band reveal" id="projects">
+  <h2><span>// 03 · builds</span>Selected projects</h2>
+  <div class="grid2" id="projs"></div>
+</section>
+
+<style>
+.pub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.pub .ic{font:800 40px "JetBrains Mono",monospace;color:var(--mg);text-shadow:0 0 18px var(--mg);line-height:1}
+.pub h3{font:600 clamp(19px,2.2vw,23px)/1.35 "IBM Plex Sans",sans-serif;margin:0 0 8px;color:#fff}
+.pub p{margin:4px 0;color:var(--dim)}
+@media(max-width:520px){.pub{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band reveal" id="publication">
+  <h2><span>// 04 · in print</span>Publication</h2>
+  <div class="panel pub">
+    <div class="ic">[1]</div>
+    <div>
+      <h3>“Bacteriophage may have mitigated infection silently in Ganges water during Maha Kumbh Mela 2025 in Prayagraj, India.”</h3>
+      <p>Anand, T., <b style="color:var(--cy)">Thunga, S.</b>, Roy, D.N. · <i>Mass Gathering Medicine</i>, Vol. 4, 100024, 2025</p>
+      <p>Contribution: data curation and methodology</p>
+      <p><a href="https://doi.org/10.1016/j.mgm.2025.100024">DOI: 10.1016/j.mgm.2025.100024 ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk h3{font:700 16px "JetBrains Mono",monospace;margin:0 0 12px;color:var(--mg)}
+.sk .chips{margin:0}.sk .chip{color:var(--ink);border-color:var(--line);font-size:14px;transition:all .2s}
+.sk .chip:hover{color:var(--bg);background:var(--cy);border-color:var(--cy);box-shadow:0 0 12px var(--cy)}
+.certs{margin-top:28px}
+</style>
+<section class="band reveal" id="skills">
+  <h2><span>// 05 · stack</span>Skills matrix</h2>
+  <div class="grid2" id="skillgrid"></div>
+  <div class="panel certs">
+    <h3 style="font:700 16px "JetBrains Mono",monospace;margin:0 0 10px;color:var(--ac)">Certifications</h3>
+    <ul class="pts">
+      <li>UC San Diego (Coursera) — Finding Hidden Messages in DNA (Bioinformatics I)</li>
+      <li>Udemy — Learn Bioinformatics From Scratch</li>
+      <li>Google (Coursera) — Foundations of Cybersecurity</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.aw .panel{display:flex;gap:14px;align-items:flex-start}
+.aw .n{font:800 22px "JetBrains Mono",monospace;color:var(--ac);text-shadow:0 0 12px var(--ac);flex:none}
+.aw p{margin:0;font-weight:600}
+.langs{margin-top:22px;color:var(--dim);font-family:"JetBrains Mono",monospace}
+.langs b{color:var(--cy);font-weight:400}
+</style>
+<section class="band reveal" id="awards">
+  <h2><span>// 06 · unlocked</span>Achievements</h2>
+  <div class="aw" id="awlist"></div>
+  <p class="langs">LANGUAGES &gt; <b>Telugu</b> native · <b>English</b> fluent · <b>Hindi</b> fluent</p>
+</section>
+
+<style>
+.contact{text-align:center}
+.contact h2{text-align:center}
+.contact .big{font:800 clamp(26px,5vw,52px)/1.1 "JetBrains Mono",monospace;margin:0 0 18px;color:#fff;text-shadow:0 0 20px var(--mg)}
+.contact p{color:var(--dim);max-width:52ch;margin:0 auto 26px}
+.clinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:900px;margin:0 auto}
+.clinks .panel{text-decoration:none;color:var(--ink);text-align:left}
+.clinks small{display:block;font:13px "JetBrains Mono",monospace;color:var(--ac);margin-bottom:4px}
+.clinks span{overflow-wrap:anywhere;font-weight:600}
+.copy{margin-top:8px;font:13px "JetBrains Mono",monospace;background:none;border:1px solid var(--line);color:var(--cy);padding:8px 12px;min-height:36px;cursor:pointer}
+.copy:hover{border-color:var(--cy)}
+footer{text-align:center;padding:28px 16px 40px;color:var(--dim);font:13px "JetBrains Mono",monospace;border-top:1px solid var(--line)}
+</style>
+<section class="band reveal contact" id="contact">
+  <h2><span>// 07 · uplink</span>Open a channel</h2>
+  <p class="big">Let’s build something alive.</p>
+  <p>Open to research collaborations, internships and conversations about computational biology, drug discovery and bioengineering.</p>
+  <div class="clinks">
+    <div class="panel"><small>EMAIL // IISc</small><span>thungasuhys@iisc.ac.in</span><br><button class="copy" data-c="thungasuhys@iisc.ac.in">Copy</button></div>
+    <a class="panel" href="https://linkedin.com/in/suhys-thunga"><small>LINKEDIN</small><span>linkedin.com/in/suhys-thunga ↗</span></a>
+    <a class="panel" href="https://github.com/suhys18"><small>GITHUB</small><span>github.com/suhys18 ↗</span></a>
+  </div>
+</section>
+<footer>© 2026 THUNGA SUHYS · compiled in Bengaluru · ATGC forever</footer>
+
+<script>
+{
+const edu=[
+ ["Indian Institute of Science (IISc), Bengaluru","M.Tech in Bioengineering","2026 – present"],
+ ["National Institute of Technology Raipur","B.Tech in Biotechnology · CPI 9.17/10 · Gold Medal","2022 – 2026"],
+ ["Narayana Junior College, Andhra Pradesh","Senior Secondary · 95.1%","2022"],
+ ["Veda Vyas E.M. High School, Andhra Pradesh","Secondary · 93.2%","2020"]];
+document.getElementById('edu').innerHTML=edu.map(e=>`<div class="panel edu"><p class="meta">${e[2]}</p><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('');
+
+const jobs=[
+ ["IIT Roorkee","Summer Research Intern","May – Jun 2025",["Ran bioinformatics analyses: BLAST searches, single-cell RNA-seq clustering with Seurat, and protein structure prediction with AlphaFold.","Built reproducible Google Colab workflows for sequence similarity, clustering and distance-based analyses in Python, R and Biopython.","Ran large-scale genomic and structural computations on remote HPC clusters over SSH."]],
+ ["Dr. Bharathi Diagnostic Centre, Nellore","Summer Intern","Jun 2024",["Worked with CBC, biochemistry, hormone, urine and electrolyte analyzers.","Performed CRP, HbA1c, RF, ASO and glucose testing and observed clinical quality-control procedures."]]];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job panel"><p class="meta">${j[2]}</p><h3>${j[0]}</h3><p class="role">${j[1]}</p><ul class="pts">${j[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const projs=[
+ ["Computational Drug Discovery: AChE Inhibitors",["Python","RDKit","XGBoost","QSAR"],"Cleaned 1,200+ ChEMBL bioactivity records, generated descriptors and fingerprints with RDKit, and benchmarked Random Forest and XGBoost regressors with 5-fold cross-validation to shortlist candidates for in-silico validation.","R² 0.82 on pIC50"],
+ ["Green Nanomaterial Dye-Sensitized Solar Cell",["TiO₂–MgO","UV–Vis","Green synthesis"],"Built a 1 cm² DSSC with a TiO₂–MgO photoanode, MgO nanoparticles made from green tea extract, and chlorophyll–berry anthocyanin co-sensitization. Screened synthesis conditions and compared five fabrication strategies.","150 mV in under 1 min of sunlight"],
+ ["Pathogenicity Factors in E. coli",["BLAST+","R","Genomics"],"Compared E. coli O157:H7 and EHEC O104:H4 against reference genomes, annotated virulence-linked ORFs, and visualised gene distribution and sequence similarity in R.","450+ ORFs annotated"],
+ ["Breast Cancer Classification",["Python","scikit-learn"],"Logistic-regression classifier on the Wisconsin Breast Cancer dataset (569 samples, 30 features), evaluated with stratified cross-validation.","96.7% accuracy · ROC-AUC 0.98"]];
+document.getElementById('projs').innerHTML=projs.map(p=>`<article class="panel proj"><h3>${p[0]}</h3><div class="chips">${p[1].map(c=>`<span class="chip">${c}</span>`).join('')}</div><p style="margin:0;color:var(--dim)">${p[2]}</p><div class="kpi">▸ ${p[3]}</div></article>`).join('');
+
+const skills=[
+ ["Programming",["Python","R","C++","Bash","SQL"]],
+ ["Bioinformatics",["BLAST","AlphaFold","Seurat","ClustalW","InterProScan","Biopython"]],
+ ["Machine learning",["scikit-learn","Random Forest","XGBoost","QSAR","Classification","Regression"]],
+ ["Computational",["Linux","Git","SSH","HPC","Docker","Google Colab"]],
+ ["Laboratory",["PCR","Gel electrophoresis","ELISA","Spectrophotometry","Micropipetting","Diagnostics"]],
+ ["Visualisation",["Matplotlib","ggplot2","Canva","PowerPoint"]]];
+document.getElementById('skillgrid').innerHTML=skills.map(s=>`<div class="panel sk"><h3>${s[0]}</h3><div class="chips">${s[1].map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('');
+
+const aw=["Gold Medal, B.Tech Biotechnology, NIT Raipur (CPI 9.17/10)","1st Prize, departmental workshop on “AI in Drug Discovery”","1st Prize, ElevateX Quiz, I-Cell, NIT Raipur","Medal, chess competition, National Sports Day","Medal, Joint Collector District-Level Spell Bee"];
+document.getElementById('awlist').innerHTML=aw.map((a,i)=>`<div class="panel"><span class="n">★${i+1}</span><p>${a}</p></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* typing roles */
+const roles=["Bioengineer @ IISc","Computational biologist","QSAR & ML modeller","Single-cell explorer","Wet-lab meets code"];
+const tEl=document.getElementById('type');
+if(reduce){tEl.textContent=roles[0]}else{
+ let r=0,c=0,del=false;
+ const tick=()=>{const w=roles[r];tEl.textContent=w.slice(0,c);
+  if(!del&&c<w.length){c++;setTimeout(tick,70)}
+  else if(!del){del=true;setTimeout(tick,1500)}
+  else if(c>0){c--;setTimeout(tick,35)}
+  else{del=false;r=(r+1)%roles.length;setTimeout(tick,300)}};
+ tick();}
+
+/* ATGC rain */
+const cv=document.getElementById('rain'),cx=cv.getContext('2d');let cols=[],fs=16;
+const size=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*-60)};
+size();const ro=new ResizeObserver(size);ro.observe(cv);
+const B="ATGC";
+let last=0;const loop=t=>{if(t-last>50){last=t;rain0()}requestAnimationFrame(loop)};
+const rain0=()=>{cx.fillStyle='rgba(7,6,13,.12)';cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+'px "JetBrains Mono",monospace';
+ cols.forEach((y,i)=>{const ch=B[Math.random()*4|0];cx.fillStyle=Math.random()<.08?'#ff2bd6':(Math.random()<.5?'#00f0ff':'#1e7f8a');cx.fillText(ch,i*fs,y*fs);
+  cols[i]=(y*fs>cv.height&&Math.random()>.975)?0:y+1})};
+if(reduce){for(let k=0;k<40;k++)rain0()}else requestAnimationFrame(loop);
+
+/* rotating helix */
+const svg=document.getElementById('dna'),N=22;let ph=0;
+const drawDNA=()=>{let s='';for(let i=0;i<N;i++){const y=12+i*(376/(N-1)),a=ph+i*.42,x1=150+Math.sin(a)*95,x2=150-Math.sin(a)*95,z=Math.cos(a);
+ const front=z>0;s+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${i%3?'#2a6f8a':'#c6ff00'}" stroke-width="2" opacity="${.35+.4*Math.abs(z)}"/>`;
+ s+=`<circle cx="${x1}" cy="${y}" r="${5+2*z}" fill="#00f0ff" opacity="${front?1:.45}"/><circle cx="${x2}" cy="${y}" r="${5-2*z}" fill="#ff2bd6" opacity="${front?.45:1}"/>`}
+ svg.innerHTML=s};
+const spin=()=>{ph+=.025;drawDNA();requestAnimationFrame(spin)};
+if(reduce)drawDNA();else spin();
+
+/* reveal + counters */
+const count=el=>{const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'';if(reduce){el.textContent=n.toFixed(d)+s;return}
+ const t0=performance.now();const st=t=>{const p=Math.min((t-t0)/1400,1),e=1-(1-p)**3;el.textContent=(n*e).toFixed(d)+s;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* active nav */
+const links=[...document.querySelectorAll('nav .links a')];
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>nio.observe(s));
+
+/* copy email */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied ✓'}catch(e){b.textContent='Select & copy above'}setTimeout(()=>b.textContent='Copy',1800)}));
+}
+</script>
+</body>
+</html>
